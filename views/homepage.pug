@@ -1,0 +1,27 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="utf-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title= title
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        h1 Board Games
+        a(href="/update-cobj") Add to this table
+        br
+        br
+        table(border="1")
+            thead
+                tr
+                    th(scope="col") Name
+                    th(scope="col") Publisher
+                    th(scope="col") Max players
+            tbody
+                each record in data
+                    tr
+                        td= record.properties.name
+                        td= record.properties.publisher
+                        td= record.properties.max_players
+                else
+                    tr
+                        td(colspan="3") No records yet.

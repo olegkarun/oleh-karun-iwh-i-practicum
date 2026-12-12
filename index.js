@@ -23,9 +23,19 @@ const headers = {
     'Content-Type': 'application/json'
 };
 
-// TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
-
-// * Code for Route 1 goes here
+app.get('/', async (req, res) => {
+    try {
+        const resp = await axios.get(OBJECTS_URL, {
+            headers,
+            params: { properties: PROPERTIES.join(','), limit: 100 }
+        });
+        const data = resp.data.results;
+        res.render('homepage', { title: 'Board Games | Integrating With HubSpot I Practicum', data });
+    } catch (error) {
+        console.error(error.response ? error.response.data : error.message);
+        res.status(500).send('Could not load the records from HubSpot.');
+    }
+});
 
 app.get('/update-cobj', (req, res) => {
     res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
